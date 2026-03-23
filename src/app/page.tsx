@@ -1,4 +1,6 @@
 import Navbar from '@/components/layout/Navbar';
+import Hero from '@/components/hero/Hero';
+import { Suspense } from 'react';
 
 interface TechStack {
   name: string;
@@ -17,59 +19,35 @@ export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-24">
-        <div className="text-center">
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black bg-gradient-to-r from-black via-gray-900 to-blue-900 bg-clip-text text-transparent mb-8 leading-tight">
-            Lucas
-          </h1>
-          <div className="max-w-4xl mx-auto mb-12">
-            <p className="text-2xl md:text-3xl lg:text-4xl font-light text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
-              Full Stack Developer building innovative web experiences with{' '}
-              <span className="font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                Next.js 15
-              </span>
-              , React, TypeScript, Tailwind & modern architecture.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <a
-                href="/projects"
-                className="group px-10 py-6 bg-black text-white rounded-3xl font-semibold text-lg shadow-2xl shadow-black/20 hover:shadow-black/30 hover:scale-[1.02] transition-all duration-500 flex items-center gap-3"
-              >
-                View My Work
-                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <a
-                href="/contact"
-                className="px-10 py-6 border-2 border-black rounded-3xl font-semibold text-lg hover:bg-black hover:text-white transition-all duration-300 shadow-lg hover:shadow-xl"
-              >
-                Get In Touch
-              </a>
-            </div>
-          </div>
-
+      <Suspense fallback={<div className="h-screen bg-gradient-to-b from-gray-950 to-black flex items-center justify-center"><div className="w-16 h-16 border-4 border-white/20 border-t-white rounded-full animate-spin" /></div>}>
+        <Hero />
+      </Suspense>
+      
+      {/* Rest of content below hero */}
+      <main className="relative -mt-24 pb-24">
+        <div className="max-w-6xl mx-auto px-4">
+          
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-24">
-            <div className="text-center group">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto mb-24 pt-16">
+            <div className="text-center group bg-white/50 dark:bg-black/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-200/50 dark:border-gray-800/50 hover:shadow-xl hover:shadow-black/10 transition-all">
               <div className="text-4xl md:text-5xl font-black text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                 10+
               </div>
               <p className="text-gray-600 dark:text-gray-400 font-medium">Projects</p>
             </div>
-            <div className="text-center group">
+            <div className="text-center group bg-white/50 dark:bg-black/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-200/50 dark:border-gray-800/50 hover:shadow-xl hover:shadow-black/10 transition-all">
               <div className="text-4xl md:text-5xl font-black text-gray-900 mb-2 group-hover:text-emerald-600 transition-colors">
                 2+
               </div>
               <p className="text-gray-600 dark:text-gray-400 font-medium">Years Exp</p>
             </div>
-            <div className="text-center group">
+            <div className="text-center group bg-white/50 dark:bg-black/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-200/50 dark:border-gray-800/50 hover:shadow-xl hover:shadow-black/10 transition-all">
               <div className="text-4xl md:text-5xl font-black text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">
                 100%
               </div>
               <p className="text-gray-600 dark:text-gray-400 font-medium">Satisfaction</p>
             </div>
-            <div className="text-center group">
+            <div className="text-center group bg-white/50 dark:bg-black/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-200/50 dark:border-gray-800/50 hover:shadow-xl hover:shadow-black/10 transition-all">
               <div className="text-4xl md:text-5xl font-black text-gray-900 mb-2 group-hover:text-indigo-600 transition-colors">
                 24/7
               </div>
@@ -77,20 +55,20 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Tech Stack Preview */}
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold text-center mb-16 bg-gradient-to-r from-black via-gray-900 to-blue-900 bg-clip-text text-transparent">
-              Tech I Love
+          {/* Tech Stack */}
+          <div className="max-w-4xl mx-auto mb-32">
+            <h2 className="text-4xl md:text-5xl font-bold text-center mb-20 bg-gradient-to-r from-gray-900 via-black to-blue-900 bg-clip-text text-transparent">
+              Tech Stack
             </h2>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
               {techStack.map((tech, i) => (
-                <div key={i} className="group p-8 rounded-3xl bg-white/30 dark:bg-black/30 backdrop-blur-sm border border-gray-200/30 dark:border-gray-800/30 hover:shadow-2xl hover:shadow-black/10 hover:bg-white/50 dark:hover:bg-black/50 transition-all duration-500 hover:-translate-y-2">
-                  <div className={`w-20 h-20 mx-auto mb-4 bg-gradient-to-br ${tech.color} rounded-2xl flex items-center justify-center`}>
-                    <span className="text-2xl font-bold text-white drop-shadow-lg">{tech.name.charAt(0)}</span>
+                <div key={i} className="group p-8 rounded-3xl bg-gradient-to-b from-white/60 to-white/30 dark:from-black/40 dark:to-black/20 backdrop-blur-sm border border-gray-200/40 dark:border-gray-800/40 hover:shadow-2xl hover:shadow-gray-900/20 hover:-translate-y-3 transition-all duration-500 cursor-pointer hover:bg-white/80 dark:hover:bg-black/50">
+                  <div className={`w-20 h-20 mx-auto mb-6 bg-gradient-to-br ${tech.color} rounded-2xl flex items-center justify-center shadow-2xl shadow-gray-400/30 dark:shadow-gray-900/50`}>
+                    <span className="text-2xl font-black text-white drop-shadow-2xl">{tech.name.charAt(0)}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-center text-gray-900 dark:text-white mb-2">{tech.name}</h3>
+                  <h3 className="text-xl font-bold text-center text-gray-900 dark:text-white mb-3">{tech.name}</h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400 text-center leading-tight">
-                    Daily driver for modern web development
+                    Expert level • Daily driver
                   </p>
                 </div>
               ))}
