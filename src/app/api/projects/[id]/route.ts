@@ -7,22 +7,28 @@ export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const id = params?.id;
-  return controller.getById(id);
+  if (!params?.id) {
+    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
+  }
+  return controller.getById(params.id);
 }
 
 export async function PUT(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const id = params.id!;
-  return controller.update(id, request);
+  if (!params?.id) {
+    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
+  }
+  return controller.update(params.id, request);
 }
 
 export async function DELETE(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const id = params.id!;
-  return controller.delete(id);
+  if (!params?.id) {
+    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
+  }
+  return controller.delete(params.id);
 }
