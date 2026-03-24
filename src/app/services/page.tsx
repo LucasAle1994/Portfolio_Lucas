@@ -3,7 +3,7 @@ import Navbar from '@/components/layout/Navbar';
 export default function ServicesPage() {
   return (
     <>
-      <Navbar />
+
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 py-24">
         <div className="text-center mb-24">
           <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-black via-gray-900 to-blue-900 bg-clip-text text-transparent mb-6">

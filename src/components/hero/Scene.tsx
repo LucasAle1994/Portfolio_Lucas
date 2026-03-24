@@ -1,8 +1,8 @@
 'use client';
 
 import { useFrame } from '@react-three/fiber';
-import { OrbitControls, Float, Text, useTexture } from '@react-three/drei';
-import { useRef, useState } from 'react';
+import { OrbitControls, Float } from '@react-three/drei';
+import { useRef, useState, useEffect } from 'react';
 import * as THREE from 'three';
 
 interface Orb {
