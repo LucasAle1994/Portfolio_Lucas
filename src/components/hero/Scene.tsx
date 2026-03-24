@@ -1,103 +1,19 @@
 'use client';
 
-import { useFrame } from '@react-three/fiber';
-import { OrbitControls, Float } from '@react-three/drei';
-import { useRef, useState, useEffect } from 'react';
-import * as THREE from 'three';
-
-interface Orb {
-  position: [number, number, number];
-  color: string;
-  size: number;
-}
-
-const orbs: Orb[] = [
-  { position: [1, 1, 0], color: '#3B82F6', size: 0.8 },
-  { position: [-1.5, 0.5, -1], color: '#10B981', size: 1.2 },
-  { position: [2, -0.5, 1], color: '#8B5CF6', size: 0.6 },
-  { position: [-0.5, 1.5, 2], color: '#F59E0B', size: 1.0 },
-  { position: [0, -1, -1.5], color: '#EF4444', size: 0.7 },
-  { position: [1.8, 0, 0.5], color: '#06B6D4', size: 0.9 },
-  { position: [-1, -1.2, 1], color: '#F97316', size: 0.8 },
-  { position: [0.5, 2, -0.8], color: '#8B5CF6', size: 1.1 },
-];
-
 export default function Scene() {
-  const groupRef = useRef<THREE.Group>(null);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-
-  useFrame((state, delta) => {
-    if (groupRef.current) {
-      // Mouse parallax
-      groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, mouse.x * 0.1, 0.05);
-      groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, -mouse.y * 0.1, 0.05);
-      
-      // Rotate orbs
-      groupRef.current.rotation.y += delta * 0.2;
-    }
-  });
-
-  const handleMouseMove = (event: MouseEvent) => {
-    setMouse({
-      x: (event.clientX / window.innerWidth) * 2 - 1,
-      y: -(event.clientY / window.innerHeight) * 2 + 1,
-    });
-  };
-
-  // Add listener once
-  if (typeof window !== 'undefined') {
-    window.addEventListener('mousemove', handleMouseMove);
-  }
-
   return (
-    <group ref={groupRef}>
-      {/* Ambient light */}
-      <ambientLight intensity={0.6} />
-
-      {/* Directional light */}
-      <directionalLight position={[5, 5, 5]} intensity={1} castShadow />
-
-      {/* Floating orbs */}
-      {orbs.map((orb, index) => (
-        <Float key={index} speed={1 + index * 0.2} rotationIntensity={0.5} floatIntensity={0.8}>
-          <mesh position={orb.position} castShadow receiveShadow>
-            <sphereGeometry args={[orb.size, 32, 32]} />
-            <meshStandardMaterial 
-              color={orb.color}
-              roughness={0.1}
-              metalness={0.8}
-              emissive={orb.color}
-              emissiveIntensity={0.05}
-            />
-          </mesh>
-        </Float>
-      ))}
-
-      {/* Central element */}
-      <Float speed={0.5} rotationIntensity={0.3}>
-        <mesh position={[0, 0, 0]} scale={1.5}>
-          <icosahedronGeometry args={[1, 1]} />
-          <meshStandardMaterial 
-            color="#6366F1"
-            roughness={0.2}
-            metalness={0.9}
-            emissive="#6366F1"
-            emissiveIntensity={0.1}
-            wireframe
-          />
-        </mesh>
-      </Float>
-
-      {/* OrbitControls for desktop */}
-      <OrbitControls 
-        enableZoom={false}
-        enablePan={false}
-        enableRotate={false}
-        autoRotate={false}
-        dampingFactor={0.05}
-        rotateSpeed={0.1}
-      />
-    </group>
+    <div className="w-full h-[500px] bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 rounded-2xl relative overflow-hidden">
+      <div className="absolute inset-0 bg-black/20" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-6xl font-black text-white/90 drop-shadow-2xl animate-pulse">
+        LUCAS
+      </div>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-xl text-white/80 font-medium tracking-wide animate-bounce">
+        Full Stack Developer
+      </div>
+      <div className="absolute top-8 right-8 w-24 h-24 bg-white/20 rounded-2xl animate-spin-slow" />
+      <div className="absolute bottom-20 left-10 w-16 h-16 bg-white/10 rounded-full animate-ping" />
+      <div className="absolute top-20 right-20 w-20 h-20 bg-white/15 rounded-xl animate-pulse" />
+    </div>
   );
 }
 

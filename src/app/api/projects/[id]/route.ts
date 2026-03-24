@@ -5,30 +5,33 @@ const controller = new ProjectController();
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!params?.id) {
+  const { id } = await params;
+  if (!id) {
     return NextResponse.json({ error: 'ID is required' }, { status: 400 });
   }
-  return controller.getById(params.id);
+  return controller.getById(id);
 }
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!params?.id) {
+  const { id } = await params;
+  if (!id) {
     return NextResponse.json({ error: 'ID is required' }, { status: 400 });
   }
-  return controller.update(params.id, request);
+  return controller.update(id, request);
 }
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
-  if (!params?.id) {
+  const { id } = await params;
+  if (!id) {
     return NextResponse.json({ error: 'ID is required' }, { status: 400 });
   }
-  return controller.delete(params.id);
+  return controller.delete(id);
 }

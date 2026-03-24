@@ -1,10 +1,8 @@
 'use client';
 
-import Navbar from '@/components/layout/Navbar';
 import Hero from '@/components/hero/Hero';
 import AnimatedSection from '@/components/ui/AnimatedSection';
 import MotionButton from '@/components/ui/MotionButton';
-import { Suspense } from 'react';
 import { motion } from 'framer-motion';
 
 interface TechStack {
@@ -23,18 +21,7 @@ export default function Home() {
 
   return (
     <>
-      <Navbar />
-      <Suspense fallback={
-        <div className="h-screen bg-gradient-to-b from-gray-950 to-black flex items-center justify-center">
-          <motion.div 
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-            className="w-16 h-16 border-4 border-white/20 border-t-white rounded-full"
-          />
-        </div>
-      }>
-        <Hero />
-      </Suspense>
+      <Hero />
       
       <AnimatedSection delay={0.2} className="relative -mt-24 pb-24">
         <div className="max-w-6xl mx-auto px-4">
