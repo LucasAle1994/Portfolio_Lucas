@@ -1,37 +1,29 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { ProjectController } from '@/modules/projects/controllers';
 
-const controller = new ProjectController();
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
 
 export async function GET(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  req: Request,
+  { params }: { params: { id: string } }
 ) {
-  const { id } = await params;
-  if (!id) {
-    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
-  }
-  return controller.getById(id);
+  const controller = new ProjectController();
+  return controller.getById(params.id);
 }
 
 export async function PUT(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  req: Request,
+  { params }: { params: { id: string } }
 ) {
-  const { id } = await params;
-  if (!id) {
-    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
-  }
-  return controller.update(id, request);
+  const controller = new ProjectController();
+  return controller.update(params.id, req);
 }
 
 export async function DELETE(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  req: Request,
+  { params }: { params: { id: string } }
 ) {
-  const { id } = await params;
-  if (!id) {
-    return NextResponse.json({ error: 'ID is required' }, { status: 400 });
-  }
-  return controller.delete(id);
+  const controller = new ProjectController();
+  return controller.delete(params.id);
 }

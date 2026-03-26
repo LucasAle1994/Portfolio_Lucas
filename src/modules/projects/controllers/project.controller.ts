@@ -1,74 +1,72 @@
 import { NextResponse } from 'next/server';
-import { projectService } from '../services';
+import { ProjectService } from '../services/projectService';
 import { validateCreateProject } from '../validators/create-project.validator';
 import { validateUpdateProject } from '../validators/update-project.validator';
-import type { ProjectType } from '../types';
 
 export class ProjectController {
-  async getAll(): Promise<NextResponse> {
+  private service = new ProjectService(); 
+
+  async getAll() {
     try {
-      const projects = await projectService.findAll();
+      const projects = await this.service.findAll();
       return NextResponse.json(projects);
     } catch (error: any) {
       return NextResponse.json(
-        { error: error.message || 'Internal server error' },
-        { status: error.code === 'NOT_FOUND' ? 404 : 500 }
+        { error: error.message },
+        { status: 500 }
       );
     }
   }
 
-  async getById(id: string): Promise<NextResponse> {
+  async getById(id: string) {
     try {
-      const project = await projectService.findById(id);
-      if (!project) {
-        return NextResponse.json({ error: 'Project not found' }, { status: 404 });
-      }
+      const project = await this.service.findById(id);
       return NextResponse.json(project);
     } catch (error: any) {
       return NextResponse.json(
-        { error: error.message || 'Internal server error' },
+        { error: error.message },
         { status: error.code === 'NOT_FOUND' ? 404 : 500 }
       );
     }
   }
 
-  async create(request: Request): Promise<NextResponse> {
+  async create(request: Request) {
     try {
       const body = await request.json();
       const data = validateCreateProject(body);
-      const project = await projectService.create(data);
+
+      const project = await this.service.create(data);
       return NextResponse.json(project, { status: 201 });
     } catch (error: any) {
-      console.error('Create project error:', error);
       return NextResponse.json(
-        { error: error.message || 'Invalid data' },
+        { error: error.message },
         { status: 400 }
       );
     }
   }
 
-  async update(id: string, request: Request): Promise<NextResponse> {
+  async update(id: string, request: Request) {
     try {
       const body = await request.json();
       const data = validateUpdateProject(body);
-      const project = await projectService.update(id, data);
+
+      const project = await this.service.update(id, data);
       return NextResponse.json(project);
     } catch (error: any) {
-      console.error('Update project error:', error);
       return NextResponse.json(
-        { error: error.message || 'Invalid data' },
+        { error: error.message },
         { status: error.code === 'NOT_FOUND' ? 404 : 400 }
       );
     }
   }
 
-  async delete(id: string): Promise<NextResponse> {
+  async delete(id: string) {
     try {
-      const project = await projectService.delete(id);
+      const project = await this.service.delete(id);
       return NextResponse.json(project);
     } catch (error: any) {
       return NextResponse.json(
-        { error: error.message || 'Internal server error' },
+        { error: error.message },
         { status: error.code === 'NOT_FOUND' ? 404 : 500 }
       );
     }

@@ -1,50 +1,53 @@
-import { prisma } from '../../../lib/prisma';
-import type { ProjectType } from '../types';
+import type { Prisma } from '@prisma/client';
+
+// 🔥 Tipo alineado con Prisma (NO uses tu type manual)
+export type ProjectType = Prisma.ProjectGetPayload<{}>;
 
 export class ProjectRepository {
-  async create(data: any): Promise<ProjectType> {
-    const project = await prisma.project.create({ data });
-    return mapToType(project);
+  // ✅ Lazy load de Prisma (evita errores en build)
+  private async getPrisma() {
+    const { prisma } = await import('@/lib/prisma');
+    return prisma;
   }
 
-  async findAll(where?: any, orderBy?: any): Promise<ProjectType[]> {
-    const projects = await prisma.project.findMany({ 
-      where, 
-      orderBy: orderBy ?? { createdAt: 'desc' }
+  async create(data: any): Promise<ProjectType> {
+    const prisma = await this.getPrisma();
+
+    return prisma.project.create({
+      data,
     });
-    return projects.map(mapToType);
+  }
+
+  async findAll(): Promise<ProjectType[]> {
+    const prisma = await this.getPrisma();
+
+    return prisma.project.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
   }
 
   async findById(id: string): Promise<ProjectType | null> {
-    const project = await prisma.project.findUnique({ where: { id } });
-    return project ? mapToType(project) : null;
+    const prisma = await this.getPrisma();
+
+    return prisma.project.findUnique({
+      where: { id }, // ✅ FIX: NO Number(id)
+    });
   }
 
   async update(id: string, data: any): Promise<ProjectType> {
-    const project = await prisma.project.update({ 
-      where: { id }, 
-      data 
+    const prisma = await this.getPrisma();
+
+    return prisma.project.update({
+      where: { id }, // ✅ FIX
+      data,
     });
-    return mapToType(project);
   }
 
   async delete(id: string): Promise<ProjectType> {
-    const project = await prisma.project.delete({ where: { id } });
-    return mapToType(project);
+    const prisma = await this.getPrisma();
+
+    return prisma.project.delete({
+      where: { id }, // ✅ FIX
+    });
   }
 }
-
-function mapToType(project: any): ProjectType {
-  return {
-    id: project.id,
-    title: project.title,
-    description: project.description,
-    images: project.images,
-    githubUrl: project.githubUrl,
-    demoUrl: project.demoUrl,
-    createdAt: project.createdAt,
-    updatedAt: project.updatedAt,
-  };
-}
-
-export const projectRepository = new ProjectRepository();

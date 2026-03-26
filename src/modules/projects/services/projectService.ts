@@ -1,5 +1,4 @@
-import { projectRepository } from '../repositories';
-import type { ProjectType } from '../types';
+import { ProjectRepository, type ProjectType } from '../repositories/projectRepository';
 
 export class AppError extends Error {
   constructor(message: string, public code = 'ERROR') {
@@ -9,33 +8,39 @@ export class AppError extends Error {
 }
 
 export class ProjectService {
+  private repository = new ProjectRepository();
+
   async create(data: any): Promise<ProjectType> {
-    // Validations
     if (!data.title || data.title.trim().length === 0) {
       throw new AppError('Title is required');
     }
+
     if (!data.description || data.description.trim().length === 0) {
       throw new AppError('Description is required');
     }
+
     if (!Array.isArray(data.images) || data.images.length === 0) {
       throw new AppError('Images array is required and cannot be empty');
     }
 
-    return projectRepository.create(data);
+    return this.repository.create(data);
   }
 
   async findAll(): Promise<ProjectType[]> {
-    return projectRepository.findAll();
+    return this.repository.findAll();
   }
 
   async findById(id: string): Promise<ProjectType | null> {
     if (!id) {
       throw new AppError('ID is required');
     }
-    const project = projectRepository.findById(id);
+
+    const project = await this.repository.findById(id);
+
     if (!project) {
       throw new AppError('Project not found', 'NOT_FOUND');
     }
+
     return project;
   }
 
@@ -43,22 +48,23 @@ export class ProjectService {
     if (!id) {
       throw new AppError('ID is required');
     }
+
     if (data.title && data.title.trim().length === 0) {
       throw new AppError('Title cannot be empty');
     }
+
     if (data.description && data.description.trim().length === 0) {
       throw new AppError('Description cannot be empty');
     }
 
-    return projectRepository.update(id, data);
+    return this.repository.update(id, data);
   }
 
   async delete(id: string): Promise<ProjectType> {
     if (!id) {
       throw new AppError('ID is required');
     }
-    return projectRepository.delete(id);
+
+    return this.repository.delete(id);
   }
 }
-
-export const projectService = new ProjectService();

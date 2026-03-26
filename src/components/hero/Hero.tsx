@@ -13,9 +13,9 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-4 text-center text-white">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 bg-gradient-to-r from-white via-gray-100 to-blue-100 bg-clip-text text-transparent drop-shadow-2xl animate-float">
-            LUCAS
+            LUCAS EZEQUIEL ALE
           </h1>
           <p className="text-xl md:text-2xl lg:text-3xl font-light mb-12 max-w-2xl mx-auto leading-relaxed opacity-95 drop-shadow-lg">
             Full Stack Developer crafting innovative digital experiences
